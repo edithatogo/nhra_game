@@ -104,7 +104,7 @@ humanfriendly==10.0
     # via
     #   snakemake
     #   snakemake-interface-storage-plugins
-idna==3.20
+idna==3.21
     # via
     #   anyio
     #   httpx
