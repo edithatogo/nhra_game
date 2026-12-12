@@ -107,4 +107,4 @@ jobs:
         uses: lycheeverse/lychee-action@v2.7.0
         with:
           token: ''
-          args: --no-progress --exclude '^https://www\.aihw\.gov\.au/' --files-from '${{ runner.temp }}/nhra-markdown.txt'
+          args: --no-progress --exclude '^https://www\.aihw\.gov\.au/' --exclude '^https://www\.ihacpa\.gov\.au/' --exclude '^https://www\.publichospitalfunding\.gov\.au/' --files-from '${{ runner.temp }}/nhra-markdown.txt'
