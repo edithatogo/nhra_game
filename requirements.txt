@@ -208,7 +208,7 @@ packaging==26.4
     #   streamlit
     #   thinc
     #   weasel
-pandas==3.1.1
+pandas==3.1.2
     # via
     #   nhra-gt
     #   pygambit
