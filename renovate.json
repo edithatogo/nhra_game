@@ -3,6 +3,9 @@
   "extends": [
     "github>edithatogo/renovate-config"
   ],
+  "includePaths": [
+    "!.gemini/tmp/audit/**"
+  ],
   "pre-commit": {
     "enabled": true
   },
