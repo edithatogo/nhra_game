@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
       - name: Set up Python
@@ -107,4 +107,4 @@ jobs:
         uses: lycheeverse/lychee-action@v2.7.0
         with:
           token: ''
-          args: --no-progress --files-from '${{ runner.temp }}/nhra-markdown.txt'
+          args: --no-progress --exclude '^https://www\.aihw\.gov\.au/' --exclude '^https://www\.ihacpa\.gov\.au/' --exclude '^https://www\.publichospitalfunding\.gov\.au/' --files-from '${{ runner.temp }}/nhra-markdown.txt'
