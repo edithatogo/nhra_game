@@ -359,7 +359,7 @@ tabulate==0.10.0
     # via snakemake
 tenacity==9.2.1
     # via snakemake-interface-storage-plugins
-thinc==8.3.14
+thinc==10.0.0
     # via spacy
 throttler==1.2.3
     # via
