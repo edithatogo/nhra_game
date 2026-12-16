@@ -167,7 +167,7 @@ murmurhash==1.0.16
     #   thinc
 mypy-extensions==1.2.0
     # via typing-inspect
-narwhals==2.29.0
+narwhals==2.30.0
     # via
     #   altair
     #   plotly
