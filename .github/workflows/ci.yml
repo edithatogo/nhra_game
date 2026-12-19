@@ -104,7 +104,7 @@ jobs:
       - name: List tracked Markdown for link checking
         run: git -c core.quotePath=false ls-files '*.md' | sed 's#^#./#' > "$RUNNER_TEMP/nhra-markdown.txt"
       - name: Link Checker
-        uses: lycheeverse/lychee-action@v2.7.0
+        uses: lycheeverse/lychee-action@v2.9.0
         with:
           token: ''
           args: --no-progress --exclude '^https://www\.aihw\.gov\.au/' --exclude '^https://www\.ihacpa\.gov\.au/' --exclude '^https://www\.publichospitalfunding\.gov\.au/' --files-from '${{ runner.temp }}/nhra-markdown.txt'
