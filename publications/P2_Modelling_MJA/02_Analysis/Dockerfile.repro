@@ -1,5 +1,5 @@
 # Reputability Dockerfile for NHRA Game Theory Simulation (P2 Publication)
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 
