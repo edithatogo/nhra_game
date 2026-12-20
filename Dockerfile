@@ -1,5 +1,5 @@
 # SOTA environment for NHRA mechanism models
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+FROM python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f
 
 # System deps for graphviz + build tools
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -8,9 +8,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=rust:1.100.0-slim-bookworm /usr/local/cargo /usr/local/cargo
-COPY --from=rust:1.100.0-slim-bookworm /usr/local/rustup /usr/local/rustup
-COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /bin/uv
+COPY --from=rust:1.100.1-slim-bookworm /usr/local/cargo /usr/local/cargo
+COPY --from=rust:1.100.1-slim-bookworm /usr/local/rustup /usr/local/rustup
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /bin/uv
 ENV CARGO_HOME=/usr/local/cargo RUSTUP_HOME=/usr/local/rustup
 ENV PATH="/usr/local/cargo/bin:$PATH"
 

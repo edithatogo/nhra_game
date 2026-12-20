@@ -10,8 +10,8 @@ name = "_paignia"
 crate-type = ["cdylib"]
 
 [dependencies]
-paignia-core = { git = "https://github.com/edithatogo/paignia.git", rev = "cb35688c096a2200f51c0fc1dc8c079a7ffa50c9" }
-paignia-solve = { git = "https://github.com/edithatogo/paignia.git", rev = "cb35688c096a2200f51c0fc1dc8c079a7ffa50c9" }
+paignia-core = { git = "https://github.com/edithatogo/paignia.git", rev = "a11b665f89e8c6e6b8077416eaf7465a07908098" }
+paignia-solve = { git = "https://github.com/edithatogo/paignia.git", rev = "a11b665f89e8c6e6b8077416eaf7465a07908098" }
 pyo3 = "=0.30.1"
 
 [lints.rust]

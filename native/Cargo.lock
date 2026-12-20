@@ -32,7 +32,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 [[package]]
 name = "paignia-core"
 version = "0.1.0"
-source = "git+https://github.com/edithatogo/paignia.git?rev=cb35688c096a2200f51c0fc1dc8c079a7ffa50c9#cb35688c096a2200f51c0fc1dc8c079a7ffa50c9"
+source = "git+https://github.com/edithatogo/paignia.git?rev=a11b665f89e8c6e6b8077416eaf7465a07908098#a11b665f89e8c6e6b8077416eaf7465a07908098"
 dependencies = [
  "thiserror",
 ]
@@ -40,7 +40,7 @@ dependencies = [
 [[package]]
 name = "paignia-solve"
 version = "0.1.0"
-source = "git+https://github.com/edithatogo/paignia.git?rev=cb35688c096a2200f51c0fc1dc8c079a7ffa50c9#cb35688c096a2200f51c0fc1dc8c079a7ffa50c9"
+source = "git+https://github.com/edithatogo/paignia.git?rev=a11b665f89e8c6e6b8077416eaf7465a07908098#a11b665f89e8c6e6b8077416eaf7465a07908098"
 dependencies = [
  "paignia-core",
  "thiserror",
