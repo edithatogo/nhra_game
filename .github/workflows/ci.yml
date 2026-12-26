@@ -108,3 +108,4 @@ jobs:
         with:
           token: ''
           args: --no-progress --exclude '^https://www\.aihw\.gov\.au/' --exclude '^https://www\.ihacpa\.gov\.au/' --exclude '^https://www\.publichospitalfunding\.gov\.au/' --files-from '${{ runner.temp }}/nhra-markdown.txt'
+ --exclude '^https://www\.abs\.gov\.au/' --exclude '^https://wrap\.warwick\.ac\.uk/'
