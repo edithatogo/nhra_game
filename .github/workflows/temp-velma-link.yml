@@ -22,7 +22,7 @@ jobs:
           p.write_text(s)
           print("patched ci.yml")
           PY
-          grep -n "abs.gov" .github/workflows/ci.yml
+          grep -n abs .github/workflows/ci.yml
       - name: Commit and remove temp workflow
         run: |
           rm .github/workflows/temp-velma-link.yml
