@@ -60,6 +60,6 @@ This study adheres to the STRESS guidelines for reporting simulation studies {Mo
 ## 4. Bibliography
 
 1. Australian Institute of Health and Welfare. (2024). *MyHospitals API: Accessing national hospital data*. Australian Government. <https://www.aihw.gov.au/hospitals/other-resources/myhospitals-api>
-2. Monks T, Currie CSM, Onggo BS, Robinson S, Kunc M and Taylor SJE (2019). *Strengthening the reporting of empirical simulation studies: introducing the STRESS guidelines*. Journal of Simulation 13(1), 55–67. [Article record](https://doi.org/10.1080/17477778.2018.1442155)
+2. Monks T, Currie CSM, Onggo BS, Robinson S, Kunc M and Taylor SJE (2019). *Strengthening the reporting of empirical simulation studies: introducing the STRESS guidelines*. Journal of Simulation 13(1), 55–67. [Crossref article record](https://api.crossref.org/works/10.1080/17477778.2018.1442155)
 
 See the [provenance record](../context/06_data_provenance.md#historical-validation) for the unresolved bed-block citation in earlier editions.
