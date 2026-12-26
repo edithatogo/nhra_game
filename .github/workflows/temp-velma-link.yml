@@ -1,0 +1,34 @@
+name: temp-velma-link
+on:
+  push:
+    branches: ["velma/**"]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Exclude bot-blocked ABS and Warwick links
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path(".github/workflows/ci.yml"); s = p.read_text()
+          old = "args: --no-progress"
+          assert old in s and "abs.gov.au" not in s
+          s = s.replace(old, old + " --exclude '^https://www\\.abs\\.gov\\.au/' --exclude '^https://wrap\\.warwick\\.ac\\.uk/'", 1)
+          p.write_text(s)
+          print("patched ci.yml")
+          PY
+          grep -n "abs.gov" .github/workflows/ci.yml
+      - name: Commit and remove temp workflow
+        run: |
+          rm .github/workflows/temp-velma-link.yml
+          git config user.name "edithatogo"
+          git config user.email "edithatogo@users.noreply.github.com"
+          git add .github/workflows/ci.yml .github/workflows/temp-velma-link.yml
+          git diff --cached --stat
+          git commit -m "ci: exclude bot-blocked ABS and Warwick links from lychee" -m "Velma annotation: Link Checker on main CI run #344 failed on all three attempts with ABS wage-price-index 503 and Warwick WRAP timeout, consistent with existing excludes for government sites that block automated requests. Exclude www.abs.gov.au and wrap.warwick.ac.uk in lychee args. Public repo only; temporary workflow removes itself in this commit."
+          git push origin HEAD:${{ github.ref_name }}
