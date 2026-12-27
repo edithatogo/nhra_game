@@ -1,6 +1,7 @@
 """Tests for outreach validate links."""
 
 from __future__ import annotations
+from urllib.parse import urlparse
 
 from pathlib import Path
 
@@ -85,7 +86,7 @@ def test_validate_urls_classification(monkeypatch: pytest.MonkeyPatch) -> None:
     """Check validate urls classification."""
 
     def fake_get(url: str, *_args, **_kwargs):
-        if "doi.org" in url:
+        if (urlparse(url).hostname or "").lower() == "doi.org":
             return _DummyResponse(302)
         if url.endswith("/ok"):
             return _DummyResponse(200)
