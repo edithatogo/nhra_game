@@ -1,9 +1,9 @@
 """Tests for outreach validate links."""
 
 from __future__ import annotations
-from urllib.parse import urlparse
 
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pytest
 from scripts.outreach.validate_links import _extract_urls, collect_series_urls, validate_urls
