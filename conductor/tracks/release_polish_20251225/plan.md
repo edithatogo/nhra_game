@@ -4,6 +4,23 @@
 
 ## CI-Relevant Commands
 
+Follow-up for [issue 26](https://github.com/edithatogo/nhra_game/issues/26)
+on 26 December 2026
+
+- [~] Bind the read-only conflict observer to completed `CI` runs and remove
+  the direct PR and wildcard triggers. Preserve push, manual and scheduled runs.
+- [x] Verify the public CI routes after PR 59. The link checker uses
+  standard Ubuntu unless the owner specifies this exact ref for the local
+  runner documented in [CONTRIBUTING.md](../../../CONTRIBUTING.md).
+  Leave both routes and the five existing link exclusions unchanged.
+- [x] Check the pinned caller, CI permissions test, actionlint-kjanat and
+  the Ruff 0.17.6 checks for `src` and `tests`. The separate repository-wide
+  lint check reported the same 71 findings on the base and candidate.
+- [ ] Confirm the selected runner, CI result and manual read-only receipt
+  on the proposal. Keep default-branch and completion checks separate.
+
+### Local checks
+
 - `just lint`
 - `just type`
 - `just test`
