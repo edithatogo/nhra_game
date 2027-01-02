@@ -3,11 +3,15 @@ exclude: >-
 
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339 # v0.17.8
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: ["--fix"]
       - id: ruff-format
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 9c045ec19dc98040ec6b39dc18b1939e9640187a # 0.14.0
+    hooks:
+      - id: uv-lock
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
@@ -25,9 +29,9 @@ repos:
         files: '^(README\.md|docs/|docs_mkdocs/|conductor/|publications/).*\.(md|markdown)$'
   - repo: local
     hooks:
-      - id: basedpyright
-        name: basedpyright
-        entry: uv run basedpyright
+      - id: ty
+        name: ty
+        entry: uv run ty check src
         language: system
         types: [python]
         files: ^src/
