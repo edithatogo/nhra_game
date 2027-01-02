@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 import pandas as pd
 import yaml
@@ -144,18 +144,14 @@ class EvidenceRegistry(BaseModel):
         if best_entries:
             updates = pl.DataFrame(best_entries)
             df_pl = df_pl.join(updates, on="metric", how="left")
-            df_pl = (
-                cast(Any, df_pl)
-                .with_columns(
-                    pl.when(pl.col("target_new").is_not_null())
-                    .then(pl.col("target_new"))
-                    .otherwise(pl.col("target"))
-                    .alias("target")
-                )
-                .drop("target_new")
-            )
+            df_pl = df_pl.with_columns(
+                pl.when(pl.col("target_new").is_not_null())
+                .then(pl.col("target_new"))
+                .otherwise(pl.col("target"))
+                .alias("target")
+            ).drop("target_new")
 
-            cast(Any, df_pl).write_csv(targets_path)
+            df_pl.write_csv(targets_path)
 
     def promote_to_params(self, base_params: Any) -> Any:
         """Returns a new Params object with all promoted registry values applied."""
