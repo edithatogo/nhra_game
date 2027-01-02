@@ -16,7 +16,7 @@ class StrategyFrequencySchema(pa.DataFrameModel):
 
     year: int = pa.Field(coerce=True)
     game: str = pa.Field(coerce=True)
-    strategy: str = pa.Field(coerce=True)
+    strategy: str = pa.Field(coerce=True)  # ty: ignore[incompatible-attribute-override]
     share: float = pa.Field(coerce=True, ge=0, le=1)
 
 

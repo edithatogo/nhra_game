@@ -20,7 +20,7 @@ class AIHWSchema(pa.DataFrameModel):
     Upper_CI: Series[float] | None = pa.Field(ge=0.0, le=120.0, nullable=True)
     Source: Series[str] | None = pa.Field(nullable=True)
 
-    class Config:
+    class Config:  # ty: ignore[incompatible-attribute-override]
         """Configuration for Pandera validation."""
 
         strict = True
@@ -36,7 +36,7 @@ class ABSSchema(pa.DataFrameModel):
     Year: Series[int] = pa.Field(ge=2000, le=2100)
     Growth_Rate: Series[float] = pa.Field(ge=-0.1, le=0.1)
 
-    class Config:
+    class Config:  # ty: ignore[incompatible-attribute-override]
         """Configuration for Pandera validation."""
 
         strict = True
@@ -50,7 +50,7 @@ class EconomicSpineSchema(pa.DataFrameModel):
     nep_per_nwau: Series[float] = pa.Field(ge=4000, le=10000)
     wpi_health_index: Series[float] = pa.Field(ge=80, le=200)
 
-    class Config:
+    class Config:  # ty: ignore[incompatible-attribute-override]
         """Configuration for Pandera validation."""
 
         strict = True

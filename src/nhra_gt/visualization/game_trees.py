@@ -9,7 +9,7 @@ from typing import Any, NamedTuple
 import numpy as np
 
 try:
-    from pygambit.gambit import Game
+    from pygambit.gambit import Game  # ty: ignore[import-not-found]
 except ImportError:
     Game = None
 
